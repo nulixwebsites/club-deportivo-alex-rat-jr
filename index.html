@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth bg-zinc-950 text-zinc-300">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Deportivo Alex Rat jr | Tu Gimnasio en Torrejón</title>
+    <meta name="description" content="Entrena en el Club Deportivo Alex Rat jr en Torrejón de Ardoz. Instalaciones premium, equipamiento de alto rendimiento y un ambiente inmejorable.">
+    
+    <!-- Modern, Polished Fonts: Outfit for Headings, DM Sans for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Outfit:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans:['"DM Sans"', 'sans-serif'],
+                        heading:['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: {
+                            DEFAULT: '#FF5500', // Modern, energetic fitness orange
+                            hover: '#E04A00',
+                            light: '#FF7A33',
+                        },
+                        zinc: {
+                            900: '#18181b',
+                            950: '#09090b',
+                        }
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.5rem',
+                        '6xl': '3rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Modern Utilities */
+        .glass-card {
+            background: rgba(24, 24, 27, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-glow {
+            text-shadow: 0 0 30px rgba(255, 85, 0, 0.5);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent selection:text-white flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav aria-label="Navegación principal" class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-zinc-950/80 backdrop-blur-xl border-b border-white/5 transition-opacity duration-300" id="nav-bg"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex justify-between items-center h-20 md:h-24">
+                
+                <!-- Modern Monogram Logo -->
+                <a href="#" class="flex-shrink-0 flex items-center gap-3 md:gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg group" aria-label="Inicio Club Deportivo Alex Rat jr">
+                    <div class="relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-accent/20 blur-md rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <svg class="w-8 h-8 md:w-10 md:h-10 text-accent relative z-10 drop-shadow-[0_0_8px_rgba(255,85,0,0.3)] transition-transform duration-300 group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2l8.5 4.5v11L12 22l-8.5-4.5v-11L12 2z"/>
+                            <path d="M8 16l4-8 4 8"/>
+                            <path d="M10 13h4"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <span class="font-heading font-black text-xl md:text-2xl text-white tracking-tight leading-none uppercase">ALEX RAT <span class="text-accent">JR</span></span>
+                        <span class="text-[0.65rem] md:text-[0.7rem] text-zinc-400 font-medium tracking-[0.2em] uppercase mt-1 leading-none">Club Deportivo</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#instalaciones" class="text-sm font-semibold text-zinc-300 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md px-2 py-1">Instalaciones</a>
+                    <a href="#servicios" class="text-sm font-semibold text-zinc-300 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md px-2 py-1">Servicios</a>
+                    <a href="#tarifas" class="text-sm font-semibold text-zinc-300 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md px-2 py-1">Tarifas</a>
+                    <a href="#contacto" class="text-sm font-semibold text-zinc-300 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md px-2 py-1">Contacto</a>
+                    <a href="#contacto" class="bg-white text-zinc-950 hover:bg-zinc-200 px-6 py-2.5 rounded-full text-sm font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 shadow-lg">
+                        Prueba Gratuita
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" id="mobile-menu-btn" class="lg:hidden inline-flex items-center justify-center p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú">
+                    <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" id="menu-icon-path"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden lg:hidden absolute w-full bg-zinc-900 border-b border-zinc-800 shadow-2xl" aria-hidden="true">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="#instalaciones" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">Instalaciones</a>
+                <a href="#servicios" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">Servicios</a>
+                <a href="#tarifas" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">Tarifas</a>
+                <a href="#contacto" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">Contacto</a>
+                <a href="#contacto" class="mt-4 block w-full text-center px-4 py-3.5 rounded-xl text-base font-bold text-zinc-950 bg-white hover:bg-zinc-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                    Solicitar Prueba Gratuita
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section class="relative min-h-[100svh] flex items-center pt-24 pb-12 overflow-hidden">
+            <!-- Background Image with Gradient Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img 
+                    src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2000&auto=format&fit=crop" 
+                    alt="Atleta entrenando con pesas" 
+                    class="w-full h-full object-cover object-top sm:object-center"
+                />
+                <div class="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/80 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+            </div>
+            
+            <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-start justify-center">
+                
+                <!-- Trust Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6 md:mb-8" aria-label="Valoración de 5 estrellas">
+                    <div class="flex text-accent" aria-hidden="true">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <span class="text-white text-xs font-bold tracking-wide">5.0 (81 Reseñas Oficiales)</span>
+                </div>
+
+                <!-- Hero Text -->
+                <h1 class="font-heading font-black text-5xl md:text-7xl lg:text-8xl text-white leading-[1.05] tracking-tight max-w-3xl mb-6">
+                    ENTRENA SIN <span class="text-accent text-glow">EXCUSAS.</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-zinc-300 font-medium max-w-xl mb-10 leading-relaxed">
+                    El club de entrenamiento de alto rendimiento en Torrejón de Ardoz. Sin matrículas, sin letra pequeña. Solo tú y el mejor equipamiento.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                    <a href="#contacto" class="inline-flex justify-center items-center px-8 py-4 text-sm font-bold text-white bg-accent hover:bg-accent-hover rounded-full transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 w-full sm:w-auto shadow-lg shadow-accent/20">
+                        Empieza tu Prueba Gratis
+                    </a>
+                    <a href="#tarifas" class="inline-flex justify-center items-center px-8 py-4 text-sm font-bold text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-full backdrop-blur-md transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 w-full sm:w-auto">
+                        Ver Tarifas
+                    </a>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Features Bar (Responsive Scroll/Grid) -->
+        <section class="border-y border-zinc-800 bg-zinc-950/50 backdrop-blur-md" aria-label="Características principales">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row justify-between items-center py-6 sm:py-8 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-800">
+                    
+                    <div class="w-full sm:w-1/3 flex flex-col items-center justify-center pt-2 sm:pt-0">
+                        <svg class="w-6 h-6 text-accent mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
+                        <span class="font-heading font-bold text-sm tracking-widest uppercase text-white">Sin Permanencia</span>
+                    </div>
+                    
+                    <div class="w-full sm:w-1/3 flex flex-col items-center justify-center pt-6 sm:pt-0">
+                        <svg class="w-6 h-6 text-accent mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <span class="font-heading font-bold text-sm tracking-widest uppercase text-white">Equipamiento Premium</span>
+                    </div>
+                    
+                    <div class="w-full sm:w-1/3 flex flex-col items-center justify-center pt-6 sm:pt-0">
+                        <svg class="w-6 h-6 text-accent mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <span class="font-heading font-bold text-sm tracking-widest uppercase text-white">Ambiente Exclusivo</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Gallery Section -->
+        <section id="instalaciones" class="py-20 md:py-32 bg-zinc-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="max-w-2xl mb-12 md:mb-16">
+                    <span class="text-accent font-bold tracking-widest uppercase text-xs sm:text-sm">Tour Virtual</span>
+                    <h2 class="font-heading font-black text-4xl md:text-5xl text-white mt-2 mb-4 tracking-tight">INSTALACIONES</h2>
+                    <p class="text-zinc-400 text-lg">Espacios diseñados para el máximo rendimiento. Todo lo que necesitas para alcanzar tu mejor versión.</p>
+                </div>
+
+                <!-- Bento Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                    
+                    <!-- Large Feature Card -->
+                    <div class="group relative rounded-4xl md:rounded-5xl overflow-hidden bg-zinc-900 aspect-square md:aspect-auto md:h-[500px] lg:col-span-2 shadow-2xl focus-within:ring-4 focus-within:ring-accent">
+                        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1470&auto=format&fit=crop" alt="Zona de peso libre y máquinas guiadas" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent opacity-90"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-6 md:p-10 z-10 flex flex-col items-start justify-end h-full">
+                            <span class="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-white text-xs font-bold uppercase tracking-wider mb-3 border border-white/10">Zona Principal</span>
+                            <h3 class="font-heading font-bold text-2xl md:text-3xl text-white mb-2">Peso Libre y Musculación</h3>
+                            <p class="text-zinc-300 text-sm md:text-base max-w-md hidden sm:block">Equipamiento completo de mancuernas, racks de potencia y máquinas de biomecánica perfecta.</p>
+                        </div>
+                    </div>
+
+                    <!-- Side Card 1 -->
+                    <div class="group relative rounded-4xl md:rounded-5xl overflow-hidden bg-zinc-900 aspect-square md:aspect-auto md:h-[500px] shadow-2xl focus-within:ring-4 focus-within:ring-accent">
+                        <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?q=80&w=1374&auto=format&fit=crop" alt="Zona de deportes de contacto con sacos de boxeo" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent opacity-90"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-6 z-10 flex flex-col items-start justify-end h-full">
+                            <span class="px-3 py-1 bg-accent/20 border border-accent/30 backdrop-blur-md rounded-full text-white text-xs font-bold uppercase tracking-wider mb-3">Acondicionamiento</span>
+                            <h3 class="font-heading font-bold text-xl md:text-2xl text-white">Deportes de Contacto</h3>
+                            <p class="text-zinc-300 text-sm mt-2">Área de tatami y sacos de boxeo para striking y cardio intenso.</p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Card 1 -->
+                    <div class="group relative rounded-4xl md:rounded-5xl overflow-hidden bg-zinc-900 aspect-video lg:aspect-auto lg:h-[300px] shadow-2xl focus-within:ring-4 focus-within:ring-accent">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1470&auto=format&fit=crop" alt="Máquinas de cardio de última generación" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent opacity-80"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-6 z-10">
+                            <h3 class="font-heading font-bold text-xl text-white">Cardio Premium</h3>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Card 2 -->
+                    <div class="group relative rounded-4xl md:rounded-5xl overflow-hidden bg-zinc-900 aspect-video lg:aspect-auto lg:h-[300px] shadow-2xl focus-within:ring-4 focus-within:ring-accent lg:col-span-2">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1470&auto=format&fit=crop" alt="Material de entrenamiento funcional y estiramientos" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 object-center" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80"></div>
+                        <div class="absolute bottom-0 left-0 w-full p-6 z-10">
+                            <h3 class="font-heading font-bold text-xl text-white">Zona Funcional</h3>
+                            <p class="text-zinc-300 text-sm mt-1 max-w-sm hidden sm:block">Espacio amplio para estiramientos, movilidad y ejercicios con peso corporal.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicios" class="py-20 md:py-32 bg-zinc-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12 md:mb-20">
+                    <span class="text-accent font-bold tracking-widest uppercase text-xs sm:text-sm">Nuestro Enfoque</span>
+                    <h2 class="font-heading font-black text-4xl md:text-5xl text-white mt-2 mb-4 tracking-tight">ENTRENAMIENTO REAL</h2>
+                    <p class="text-zinc-400 text-lg">No somos una cadena más. Somos un club dedicado a los que buscan resultados serios.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    
+                    <!-- Service Card -->
+                    <div class="bg-zinc-950 p-8 md:p-10 rounded-4xl md:rounded-5xl border border-white/5 hover:border-white/10 transition-colors shadow-xl">
+                        <div class="w-14 h-14 bg-zinc-900 rounded-2xl flex items-center justify-center mb-6 text-accent border border-white/5 shadow-inner">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M18 5v14M3 8h6v8H3zM15 8h6v8h-6zM9 12h6"/></svg>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white mb-3">Biomecánica Avanzada</h3>
+                        <p class="text-zinc-400 text-base leading-relaxed">
+                            Selección de máquinas basada en la eficiencia muscular, no en modas. Cuida tus articulaciones mientras maximizas la hipertrofia.
+                        </p>
+                    </div>
+
+                    <!-- Service Card -->
+                    <div class="bg-zinc-950 p-8 md:p-10 rounded-4xl md:rounded-5xl border border-white/5 hover:border-white/10 transition-colors shadow-xl">
+                        <div class="w-14 h-14 bg-zinc-900 rounded-2xl flex items-center justify-center mb-6 text-accent border border-white/5 shadow-inner">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white mb-3">Asesoría Personalizada</h3>
+                        <p class="text-zinc-400 text-base leading-relaxed">
+                            Nuestros monitores están en sala para corregir tu técnica, ayudarte en series pesadas y resolver tus dudas de forma proactiva.
+                        </p>
+                    </div>
+
+                    <!-- Service Card -->
+                    <div class="bg-zinc-950 p-8 md:p-10 rounded-4xl md:rounded-5xl border border-white/5 hover:border-white/10 transition-colors shadow-xl sm:col-span-2 lg:col-span-1">
+                        <div class="w-14 h-14 bg-zinc-900 rounded-2xl flex items-center justify-center mb-6 text-accent border border-white/5 shadow-inner">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white mb-3">Aforo Controlado</h3>
+                        <p class="text-zinc-400 text-base leading-relaxed">
+                            Olvídate de hacer cola de 20 minutos para usar un banco. Mantenemos un control estricto de aforo para asegurar la calidad de tu entrenamiento.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof / Reviews Section -->
+        <section class="py-20 md:py-32 bg-zinc-950 border-y border-white/5" aria-labelledby="reviews-title">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
+                    
+                    <div class="w-full lg:w-1/3">
+                        <h2 id="reviews-title" class="font-heading font-black text-4xl md:text-5xl text-white tracking-tight mb-6">LO QUE DICEN DE NOSOTROS</h2>
+                        
+                        <div class="bg-zinc-900 p-6 rounded-3xl border border-white/5 mb-8">
+                            <div class="flex items-center gap-4">
+                                <span class="text-5xl md:text-6xl font-heading font-black text-white">5.0</span>
+                                <div class="flex flex-col">
+                                    <div class="flex text-accent mb-1" aria-hidden="true">
+                                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                    </div>
+                                    <span class="text-sm text-zinc-400 font-medium">81 Reseñas en Google</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://www.google.com/maps/place/Club+Deportivo+Alex+Rat+jr/data=!4m7!3m6!1s0xd42379ab647112b:0xc563f8149eff0603!8m2!3d40.4455968!4d-3.4650442!16s%2Fg%2F11qqk_jkr0!19sChIJKxFHtpo3Qg0RAwb_nhT4Y8U" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 text-sm font-bold text-white bg-white/5 hover:bg-white/10 border border-white/10 px-6 py-3.5 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white w-full sm:w-auto">
+                            Leer todas las reseñas
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="w-full lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Review Card -->
+                        <div class="bg-zinc-900 p-8 rounded-4xl border border-white/5 shadow-lg">
+                            <div class="flex text-accent mb-4" aria-hidden="true">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <blockquote class="text-zinc-300 text-base leading-relaxed mb-6">
+                                "El mejor gimnasio de Torrejón sin duda. Las máquinas están siempre impecables, hay ambiente de entrenamiento real y te ayudan en todo lo que necesitas. 100% recomendado."
+                            </blockquote>
+                            <div class="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
+                                <span class="font-bold text-white text-sm">Cliente Local</span>
+                                <span class="text-xs text-zinc-500 font-medium flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                    Google Maps
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Review Card -->
+                        <div class="bg-zinc-900 p-8 rounded-4xl border border-white/5 shadow-lg">
+                            <div class="flex text-accent mb-4" aria-hidden="true">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <blockquote class="text-zinc-300 text-base leading-relaxed mb-6">
+                                "Gimnasio de la vieja escuela pero con material muy cuidado. Aquí se viene a entrenar de verdad. Cero masificaciones, lo cual se agradece muchísimo."
+                            </blockquote>
+                            <div class="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
+                                <span class="font-bold text-white text-sm">Socio Habitual</span>
+                                <span class="text-xs text-zinc-500 font-medium flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                                    Google Maps
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="tarifas" class="py-20 md:py-32 bg-zinc-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+                    <span class="text-accent font-bold tracking-widest uppercase text-xs sm:text-sm">Transparencia Total</span>
+                    <h2 class="font-heading font-black text-4xl md:text-5xl text-white mt-2 mb-4 tracking-tight">TARIFAS CLARAS</h2>
+                    <p class="text-zinc-400 text-lg">Sin matrícula. Sin permanencia obligatoria. Paga solo por entrenar.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch">
+                    
+                    <!-- Pase Día -->
+                    <div class="bg-zinc-900 rounded-4xl p-8 flex flex-col border border-white/5 h-full relative">
+                        <div class="mb-8">
+                            <h3 class="text-xl font-heading font-bold text-white mb-2">Pase Diario</h3>
+                            <p class="text-zinc-400 text-sm h-10">Ideal para probar las instalaciones o visitas puntuales.</p>
+                        </div>
+                        <div class="mb-8 flex items-baseline gap-2">
+                            <span class="font-heading font-black text-5xl text-white">0€</span>
+                            <span class="text-zinc-500 font-medium text-sm">/ primer día</span>
+                        </div>
+                        <ul class="space-y-4 mb-10 flex-grow">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="text-zinc-300 text-sm font-medium">Acceso a todas las zonas</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="text-zinc-300 text-sm font-medium">Sin compromiso de alta</span>
+                            </li>
+                        </ul>
+                        <a href="#contacto" class="w-full inline-flex justify-center items-center py-4 rounded-full text-sm font-bold text-white border border-white/20 hover:bg-white hover:text-zinc-950 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                            Solicitar Pase
+                        </a>
+                    </div>
+
+                    <!-- Cuota Mensual (Popular) -->
+                    <div class="bg-zinc-800 rounded-4xl p-8 flex flex-col border border-accent relative transform lg:-translate-y-4 shadow-[0_20px_50px_rgba(255,85,0,0.1)] h-full">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-accent text-white px-5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase shadow-lg border border-accent-light/50">
+                            Más Popular
+                        </div>
+                        <div class="mb-8 mt-2">
+                            <h3 class="text-xl font-heading font-bold text-white mb-2">Cuota Mensual</h3>
+                            <p class="text-zinc-300 text-sm h-10">Libertad total. Renueva mes a mes sin ataduras.</p>
+                        </div>
+                        <div class="mb-8 flex items-baseline gap-2">
+                            <span class="font-heading font-black text-6xl text-white">39€</span>
+                            <span class="text-zinc-400 font-medium text-sm">/ mes</span>
+                        </div>
+                        <ul class="space-y-4 mb-10 flex-grow">
+                            <li class="flex items-start gap-3">
+                                <div class="bg-accent/20 p-1 rounded-full shrink-0"><svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                <span class="text-white font-medium text-sm">Acceso horario completo</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="bg-accent/20 p-1 rounded-full shrink-0"><svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                <span class="text-white font-medium text-sm">0€ Matrícula inicial</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="bg-accent/20 p-1 rounded-full shrink-0"><svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></div>
+                                <span class="text-white font-medium text-sm">Asesoramiento en sala</span>
+                            </li>
+                        </ul>
+                        <a href="#contacto" class="w-full inline-flex justify-center items-center py-4 rounded-full text-sm font-bold text-white bg-accent hover:bg-accent-hover transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/50 shadow-lg">
+                            Inscribirse Ahora
+                        </a>
+                    </div>
+
+                    <!-- Cuota Anual -->
+                    <div class="bg-zinc-900 rounded-4xl p-8 flex flex-col border border-white/5 h-full relative lg:col-span-1 md:col-span-2 md:w-1/2 md:mx-auto lg:w-full">
+                        <div class="mb-8">
+                            <h3 class="text-xl font-heading font-bold text-white mb-2">Cuota Anual</h3>
+                            <p class="text-zinc-400 text-sm h-10">Para los verdaderamente comprometidos con el proceso.</p>
+                        </div>
+                        <div class="mb-8 flex items-baseline gap-2">
+                            <span class="font-heading font-black text-5xl text-white">390€</span>
+                            <span class="text-zinc-500 font-medium text-sm">/ año</span>
+                        </div>
+                        <ul class="space-y-4 mb-10 flex-grow">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="text-zinc-300 text-sm font-medium">Ahorras 2 meses íntegros</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span class="text-zinc-300 text-sm font-medium">Opción de congelar 1 mes</span>
+                            </li>
+                        </ul>
+                        <a href="#contacto" class="w-full inline-flex justify-center items-center py-4 rounded-full text-sm font-bold text-white border border-white/20 hover:bg-white hover:text-zinc-950 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                            Solicitar Plan
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contacto" class="py-20 md:py-32 bg-zinc-900 border-t border-white/5 rounded-t-[2.5rem] md:rounded-t-[4rem] shadow-[0_-10px_40px_rgba(0,0,0,0.5)] relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+                    
+                    <!-- Info -->
+                    <div>
+                        <span class="text-accent font-bold tracking-widest uppercase text-xs sm:text-sm">Encuéntranos</span>
+                        <h2 class="font-heading font-black text-4xl md:text-5xl text-white mt-2 mb-10 tracking-tight">VEN A ENTRENAR</h2>
+                        
+                        <div class="space-y-6">
+                            
+                            <!-- Card Horario -->
+                            <div class="bg-zinc-950 p-6 sm:p-8 rounded-4xl border border-white/5 shadow-xl">
+                                <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-3">
+                                    <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    Horarios de Apertura
+                                </h3>
+                                <ul class="space-y-4">
+                                    <li class="flex flex-wrap justify-between items-center gap-2 border-b border-white/5 pb-3">
+                                        <span class="text-zinc-400 font-medium">Lunes a Viernes</span>
+                                        <span class="text-white font-bold bg-white/10 px-3 py-1 rounded-full text-sm border border-white/5">07:00 - 23:00</span>
+                                    </li>
+                                    <li class="flex flex-wrap justify-between items-center gap-2 border-b border-white/5 pb-3">
+                                        <span class="text-zinc-400 font-medium">Sábados</span>
+                                        <span class="text-white font-bold bg-white/10 px-3 py-1 rounded-full text-sm border border-white/5">09:00 - 14:00</span>
+                                    </li>
+                                    <li class="flex flex-wrap justify-between items-center gap-2">
+                                        <span class="text-zinc-500 font-medium">Domingos</span>
+                                        <span class="text-accent font-bold bg-accent/10 px-3 py-1 rounded-full text-sm uppercase text-xs tracking-wider border border-accent/20">Cerrado</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Card Contacto y Dirección -->
+                            <div class="bg-zinc-950 p-6 sm:p-8 rounded-4xl border border-white/5 shadow-xl">
+                                <div class="mb-8">
+                                    <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-3">
+                                        <svg class="w-6 h-6 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                        Ubicación
+                                    </h3>
+                                    <p class="text-zinc-400 leading-relaxed pl-9">
+                                        Cjón. Silicio, 8,<br>
+                                        28850 Torrejón de Ardoz, Madrid<br>
+                                        España
+                                    </p>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-3">
+                                        <svg class="w-6 h-6 text-[#25D366] shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                                        Atención directa
+                                    </h3>
+                                    <div class="pl-9">
+                                        <a href="https://wa.me/34647928898" target="_blank" rel="noopener noreferrer" class="inline-block text-white hover:text-[#25D366] font-heading font-black text-2xl md:text-3xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] rounded-md">
+                                            +34 647 92 88 98
+                                        </a>
+                                        <p class="text-sm text-zinc-500 mt-2">Ponte en contacto para activar tu pase gratis.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="w-full h-[400px] md:h-[550px] bg-zinc-950 rounded-4xl md:rounded-5xl border border-white/5 overflow-hidden shadow-2xl relative group">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Club%20Deportivo%20Alex%20Rat%20jr,%20Torrej%C3%B3n%20de%20Ardoz&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" 
+                            height="100%" 
+                            class="border-0 grayscale-[80%] invert-[90%] contrast-[80%] group-hover:grayscale-[20%] transition-all duration-700"
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Mapa de ubicación Club Deportivo Alex Rat jr">
+                        </iframe>
+                        <div class="absolute inset-0 pointer-events-none shadow-[inset_0_0_40px_rgba(0,0,0,0.8)]"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <div class="flex items-center gap-3">
+                    <svg class="w-8 h-8 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2l8.5 4.5v11L12 22l-8.5-4.5v-11L12 2z"/>
+                        <path d="M8 16l4-8 4 8"/>
+                        <path d="M10 13h4"/>
+                    </svg>
+                    <div class="flex flex-col justify-center">
+                        <span class="font-heading font-black text-xl text-white uppercase tracking-tight leading-none">ALEX RAT <span class="text-accent">JR</span></span>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-zinc-500 text-sm font-medium">&copy; 2026 Club Deportivo Alex Rat jr.</p>
+                    <p class="text-zinc-600 text-xs mt-1">Torrejón de Ardoz, Madrid.</p>
+                </div>
+                
+            </div>
+        </div>
+    </footer>
+
+    <!-- Clean, Modern WhatsApp Floating Button -->
+    <a href="https://wa.me/34647928898" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Contactar por WhatsApp" 
+       class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center shadow-[0_8px_30px_rgba(37,211,102,0.4)] hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_40px_rgba(37,211,102,0.5)] transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/50 group">
+        
+        <!-- Tooltip -->
+        <span class="absolute right-full mr-4 bg-zinc-900 text-white text-xs font-bold px-4 py-2 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap shadow-xl border border-white/10 hidden sm:block">
+            ¿Hablamos?
+        </span>
+
+        <!-- Clean SVG -->
+        <svg class="w-7 h-7 md:w-8 md:h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <!-- Interactivity Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const menuLinks = menu.querySelectorAll('a');
+            const nav = document.getElementById('navbar');
+            const navBg = document.getElementById('nav-bg');
+            const menuIconPath = document.getElementById('menu-icon-path');
+
+            // Mobile menu toggle logic
+            const toggleMenu = () => {
+                const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', !isExpanded);
+                
+                if (!isExpanded) {
+                    menu.classList.remove('hidden');
+                    menuIconPath.setAttribute('d', 'M6 18L18 6M6 6l12 12'); // X icon
+                } else {
+                    menu.classList.add('hidden');
+                    menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16'); // Hamburger icon
+                }
+            };
+
+            btn.addEventListener('click', toggleMenu);
+
+            // Close menu when a link is clicked
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    btn.setAttribute('aria-expanded', 'false');
+                    menu.classList.add('hidden');
+                    menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                });
+            });
+
+            // Scrolled styling for navbar
+            const handleScroll = () => {
+                if (window.scrollY > 20) {
+                    navBg.classList.add('opacity-100');
+                    navBg.classList.remove('opacity-0');
+                } else {
+                    navBg.classList.add('opacity-0');
+                    navBg.classList.remove('opacity-100');
+                }
+            };
+
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll(); // Init
+        });
+    </script>
+</body>
+</html>
